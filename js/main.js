@@ -277,3 +277,53 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     renderer.render(scene, camera);
   });
 })();
+
+/* ─────────── PLAN À L'ÉCHELLE : bascule jour/nuit ─────────── */
+(() => {
+  const g = id => document.getElementById(id);
+  const elDay = g('tab-jour'), elNight = g('tab-nuit');
+  if (!elDay || !elNight) return;
+  let isNight = false;
+  const set = night => {
+    isNight = night;
+    // couchette : jour = rangée sous la banquette (côté gauche, 190×90) ;
+    // nuit = déployée sur rails au-dessus des vélos (190×240)
+    const r = g('lit-rect');
+    if (r) {
+      r.setAttribute('x', night ? 250 : 252);
+      r.setAttribute('y', night ? 162 : 156);
+      r.setAttribute('width', night ? 260 : 76);
+      r.setAttribute('height', night ? 258 : 104);
+      r.setAttribute('fill-opacity', night ? '.92' : '.75');
+    }
+    // la nuit, le mobilier passe sous la couchette : on l'efface
+    ['g-banquette', 'g-cuisine', 'g-table-deploye', 'g-table-plie'].forEach(id => {
+      const el = g(id);
+      if (el) el.style.display = night ? 'none' : '';
+    });
+    g('lit-l1').textContent = night ? 'Couchette 140 × 180' : 'Couchette rangée';
+    g('lit-l2').textContent = night ? 'sur rails · au-dessus des vélos' : 'sous la banquette';
+    g('lit-l1').setAttribute('x', night ? 380 : 380);
+    g('lit-l2').setAttribute('x', night ? 380 : 380);
+    g('lit-l1').setAttribute('y', night ? 284 : 330);
+    g('lit-l2').setAttribute('y', night ? 300 : 345);
+    g('lit-fleche').style.display = night ? '' : 'none';
+    // table : déployée (nuit) ou rabattue contre la cuisine (jour)
+    g('g-table-plie').style.display = night ? '' : 'none';
+    g('g-table-deploye').style.display = night ? 'none' : '';
+    // onglets
+    elDay.setAttribute('fill', night ? 'none' : '#7fb069');
+    elDay.setAttribute('stroke', night ? '#7fb069' : 'none');
+    elDay.setAttribute('stroke-opacity', '.6');
+    elNight.setAttribute('fill', night ? '#7fb069' : 'none');
+    elNight.setAttribute('stroke', night ? 'none' : '#7fb069');
+    elNight.setAttribute('stroke-opacity', night ? 'none' : '.6');
+    g('tab-jour-t').setAttribute('fill', night ? '#ece9e2' : '#0d0f0e');
+    g('tab-jour-t').setAttribute('font-weight', night ? '400' : '600');
+    g('tab-nuit-t').setAttribute('fill', night ? '#0d0f0e' : '#ece9e2');
+    g('tab-nuit-t').setAttribute('font-weight', night ? '600' : '400');
+  };
+  elDay.addEventListener('click', () => set(false));
+  elNight.addEventListener('click', () => set(true));
+  set(false);
+})();

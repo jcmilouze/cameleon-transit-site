@@ -366,3 +366,10 @@ img{max-width:100%;display:block}
 /* ─────────── REVEAL AU SCROLL ─────────── */
 .reveal{opacity:0;transform:translateY(38px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .reveal.is-in{opacity:1;transform:none}
+/* ─────────── PLAN À L'ÉCHELLE ─────────── */
+.plansec{padding:clamp(4rem,9vw,7rem) 0}
+.plan-wrap{max-width:640px;margin:2.2rem auto 0;background:#121513;border:1px solid #232823;border-radius:16px;padding:1.2rem}
+.plan-svg{width:100%;height:auto;display:block}
+.plan-svg #lit-rect,.plan-svg #lit-fleche{transition:all .7s var(--ease, ease)}
+.plan-note{max-width:640px;margin:1.1rem auto 0;color:#9a968c;font-size:.85rem;text-align:center}
+@media(max-width:640px){.plan-wrap{padding:.4rem}}
