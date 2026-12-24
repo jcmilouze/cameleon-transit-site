@@ -1,7 +1,10 @@
 /* ═══════════════════════════════════════════════════════
    CAMÉLÉON — animations au scroll, tilt, plan jour/nuit
    ═══════════════════════════════════════════════════════ */
+document.documentElement.classList.remove('no-js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hidden = () => document.hidden;
+const rafScroll = () => { if (!hidden()) { requestAnimationFrame(rafScroll); } };
 
 /* ─────────── NAV : cache/reveal + barre de progression ─────────── */
 {
@@ -9,6 +12,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const bar = document.getElementById('nav-progress-bar');
   let lastY = window.scrollY;
   const onScroll = () => {
+    if (hidden()) return;
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     if (bar) bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
@@ -58,7 +62,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   if (bg && !reduceMotion) {
     let ticking = false;
     addEventListener('scroll', () => {
-      if (ticking) return;
+      if (ticking || hidden()) return;
       ticking = true;
       requestAnimationFrame(() => {
         const y = Math.min(window.scrollY, innerHeight);
@@ -127,19 +131,25 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     // table : déployée (nuit) ou rabattue contre la cuisine (jour)
     g('g-table-plie').style.display = night ? '' : 'none';
     g('g-table-deploye').style.display = night ? 'none' : '';
-    // onglets
-    elDay.setAttribute('fill', night ? 'none' : '#7fb069');
-    elDay.setAttribute('stroke', night ? '#7fb069' : 'none');
-    elDay.setAttribute('stroke-opacity', '.6');
-    elNight.setAttribute('fill', night ? '#7fb069' : 'none');
-    elNight.setAttribute('stroke', night ? 'none' : '#7fb069');
-    elNight.setAttribute('stroke-opacity', night ? 'none' : '.6');
+    // onglets (rect + état aria)
+    const rDay = elDay.querySelector('rect'), rNight = elNight.querySelector('rect');
+    if (rDay)   { rDay.setAttribute('fill', night ? 'none' : '#7fb069');
+                   rDay.setAttribute('stroke', night ? '#7fb069' : 'none');
+                   rDay.setAttribute('stroke-opacity', night ? '.6' : '0'); }
+    if (rNight) { rNight.setAttribute('fill', night ? '#7fb069' : 'none');
+                  rNight.setAttribute('stroke', night ? 'none' : '#7fb069');
+                  rNight.setAttribute('stroke-opacity', night ? '0' : '.6'); }
+    elDay.setAttribute('aria-selected', String(!night));
+    elNight.setAttribute('aria-selected', String(night));
     g('tab-jour-t').setAttribute('fill', night ? '#ece9e2' : '#0d0f0e');
     g('tab-jour-t').setAttribute('font-weight', night ? '400' : '600');
     g('tab-nuit-t').setAttribute('fill', night ? '#0d0f0e' : '#ece9e2');
     g('tab-nuit-t').setAttribute('font-weight', night ? '600' : '400');
   };
+  const press = (key, fn) => (e) => { if (['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)) { e.preventDefault(); fn(); } };
   elDay.addEventListener('click', () => set(false));
   elNight.addEventListener('click', () => set(true));
+  elDay.addEventListener('keydown', press('key', () => set(false)));
+  elNight.addEventListener('keydown', press('key', () => set(true)));
   set(false);
 })();
