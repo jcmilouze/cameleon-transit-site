@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caméléon — Ford Transit Custom aménagé</title>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+<meta name="description" content="Caméléon : l'histoire complète de l'aménagement d'un Ford Transit Custom 2024. Photos des étapes, aménagement, autonome et prêt pour tous les climats.">
+<meta property="og:title" content="Caméléon — le fourgon qui change de couleur">
+<meta property="og:description" content="Aménagement d'un Ford Transit Custom L1H1 : isolation, couchette coulissante, 2 kWh d'électricité, velos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/photos/ford-2024-off.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/photos/ford-2024-off.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦎</text></svg>">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav id="nav">
+  <a class="nav-logo" href="#top">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 0 7 3 7 7 0 3-2 5-5 5H9c-2 0-3 1-3 2.5S7.5 20 9 20"/><path d="M12 3c-1.5 0-2.5 1-2.5 2.5S10.5 8 12 8"/></svg>
+    Caméléon
+  </a>
+  <div class="nav-progress" aria-hidden="true"><span id="nav-progress-bar"></span></div>
+  <div class="nav-links">
+    <a href="#vue3d">3D</a>
+    <a href="#histoire">L'histoire</a>
+    <a href="#amenagement">Aménagement</a>
+    <a href="#fiche">Fiche technique</a>
+    <a href="#vie">Vie à bord</a>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<header id="top" class="hero">
+  <div class="hero-bg" data-parallax>
+    <img src="assets/photos/11-vie-a-bord-camping__04_repas-dehors-auvant.jpg" alt="Caméléon, le Transit Custom grisé, au bord d'un pré, store déployé">
+  </div>
+  <div class="hero-veil"></div>
+  <div class="hero-content">
+    <p class="hero-kicker reveal-load">Ford Transit Custom L1H1 · 2024 · aménagé à la main</p>
+    <h1 class="hero-title">
+      <span class="line"><span>Caméléon</span></span>
+    </h1>
+    <p class="hero-sub reveal-load">Le fourgon qui change de couleur.<br>Un van autonome, construit étape par étape,<br>prêt pour tous les climats.</p>
+    <a class="hero-cta reveal-load" href="#histoire">Voir comment il est né</a>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</header>
+
+<main>
+
+<!-- ══════════════ INTRO ══════════════ -->
+<section class="intro">
+  <div class="container">
+    <p class="big-text reveal">
+      En mars 2024, un fourgon gris de démonstration quitte le concessionnaire :
+      <strong>170 ch, boîte automatique, 9 CV</strong>, et une caisse vide.
+      Pendant un an, il devient un lieu de vie. On l'appelle <em>Caméléon</em> —
+      parce qu'il se faufile en ville, se fait discret le jour, et s'allume la nuit.
+    </p>
+    <div class="spec-strip reveal">
+      <div class="spec"><span class="spec-n" data-count="13">0</span><span class="spec-l">chapitres de construction</span></div>
+      <div class="spec"><span class="spec-n" data-count="138">0</span><span class="spec-l">photos de chantier</span></div>
+      <div class="spec"><span class="spec-n" data-count="2">0</span><span class="spec-l">kWh d'énergie de bord</span></div>
+      <div class="spec"><span class="spec-n">17&nbsp;°C</span><span class="spec-l">même par −9 °C dehors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ 3D ══════════════ -->
+<section id="vue3d" class="viewer3d">
+  <div class="container">
+    <h2 class="section-title reveal">Le Caméléon, pièce par pièce</h2>
+    <p class="section-sub reveal">Un modèle 3D scanné depuis toutes les photos du chantier. Tournez-le, zoomez — c'est le vrai van.</p>
+  </div>
+  <div class="viewer-wrap" id="viewer3d-wrap">
+    <canvas id="gl-canvas"></canvas>
+    <div class="viewer-loader" id="viewer-loader"><div class="loader-ring"></div><p>Chargement du modèle 3D…</p></div>
+    <div class="viewer-hint">Glissez pour tourner · molette pour zoomer</div>
+    <div class="viewer-tabs" role="tablist" aria-label="Vues 3D">
+      <button class="vtab is-active" data-view="avant">L'avant</button>
+      <button class="vtab" data-view="lateral">Le profil</button>
+      <button class="vtab" data-view="arriere">L'arrière</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ HISTOIRE / CHAPITRES ══════════════ -->
+<section id="histoire" class="chapters">
+  <div class="container">
+    <h2 class="section-title reveal">L'histoire, chapitre par chapitre</h2>
+    <p class="section-sub reveal">Du carton vide à la vie à bord. Chaque étape photographiée, documentée, racontée.</p>
+
+    <article class="chapter reveal">
+      <div class="chapter-media"><img src="assets/photos/01-achat__03_fourgon-neuf-lateral.jpg" alt="Le Transit Custom neuf, gris, de profil" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">01</span>
+        <h3>L'achat — deux yeux dans la pluie</h3>
+        <p>Un Transit Custom 2024 de démonstration, peu roulé, gris sur gris. L'idée est simple : un van qui reste discret en ville mais qui, portes ouvertes, révèle tout un appartement.</p>
+      </div>
+    </article>
+
+    <article class="chapter chapter-reverse reveal">
+      <div class="chapter-media"><img src="assets/photos/01bis__01_sticker-chameleon.jpg" alt="Le sticker Caméléon" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">02</span>
+        <h3>Le projet — trouver sa couleur</h3>
+        <p>Un sticker, un nom, et un plan : deux vélos chargés à l'arrière, une couchette qui coulisse, une cuisine qui plie. Le Caméléon existe avant d'être construit.</p>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-media"><img src="assets/photos/02-demontage__03_cage-vide-plancher.jpg" alt="La caisse entièrement vidée" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">03</span>
+        <h3>Le démontage — la cage vide</h3>
+        <p>Sieges, garnissages, tapis de sol : tout sort. La tôle nue réapparaît. C'est le jour où le fourgon cesse d'être un fourgon et devient une toile.</p>
+      </div>
+    </article>
+
+    <article class="chapter chapter-reverse reveal">
+      <div class="chapter-media"><img src="assets/photos/03-isolation-armaflex__04_armaflex-caisse-termine.jpg" alt="Caisse isolée en Armaflex" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">04</span>
+        <h3>L'isolation — prêt pour tous les climats</h3>
+        <p>Armaflex 19 et 10 mm collé sur chaque tôle : cellule fermée, anti-condensation, zéro pont thermique. Plus une couche Armacomfort pour le son. Le fourgon tient 17 °C quand il fait −9 °C dehors.</p>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-media"><img src="assets/photos/04-plancher__11_chantier-plancher-termine.jpg" alt="Le plancher terminé" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">05</span>
+        <h3>Le plancher — surélevé et isolé</h3>
+        <p>Liteaux rasants, Armaflex entre les liteaux, contreplaqué, puis vinyle chaud sous les pieds. Le plancher est isolé de la tôle : plus de froid qui remonte la nuit.</p>
+      </div>
+    </article>
+
+    <article class="chapter chapter-reverse reveal">
+      <div class="chapter-media"><img src="assets/photos/05-mobilier__03_banquette-fabrication.jpg" alt="La banquette en cours de fabrication" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">06</span>
+        <h3>Le mobilier — sur mesure, pas en kit</h3>
+        <p>Banquette, meuble cuisine, tiroirs à façades bois : tout est construit à bord, pièce par pièce. Un meuble qui ne bouge plus, jamais.</p>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-media"><img src="assets/photos/06-couchette__08_couchette-extension.jpg" alt="La couchette en position étendue" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">07</span>
+        <h3>La couchette — 140 × 180 qui coulisse</h3>
+        <p>Un lit vrai, sur rails : on l'étire pour dormir, on la replie pour retrouver le salon. Des coffres de rangement partout dessous. La transformation se fait en deux minutes.</p>
+      </div>
+    </article>
+
+    <article class="chapter chapter-reverse reveal">
+      <div class="chapter-media"><img src="assets/photos/07-electrique__13_boitier-p17-fini.jpg" alt="Le tableau électrique et la prise P17" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">08</span>
+        <h3>L'électricité — 2 kWh et un panneau 200 W</h3>
+        <p>Une station Bluetti AC200MAX de 2 048 Wh, un panneau solaire 200 W qui recharge en journée, un tableau protégé sur prise P17. L'autonomie n'est pas un mot compliqué ici.</p>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-media"><img src="assets/photos/08-plafond-leds__09_leds-plafond-nuit.jpg" alt="Le plafond bois et les LEDs la nuit" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">09</span>
+        <h3>Le plafond — bois clair et lumière chaude</h3>
+        <p>Contreplaqué vernis, lignes de LED chaudes. La nuit, le plafond devient une lanterne. Le bois change la couleur de la lumière, et la lumière change celle du fourgon.</p>
+      </div>
+    </article>
+
+    <article class="chapter chapter-reverse reveal">
+      <div class="chapter-media"><img src="assets/photos/09-velos__07_velos-charges-vue-ensemble.jpg" alt="Les deux vélos chargés à l'arrière" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">10</span>
+        <h3>Les vélos — la mobilité à bord</h3>
+        <p>Deux VAE attachés sur rail, la couchette passe au-dessus. Le van dépose à la gare, charge les vélos, repart. La route a deux roues de plus que le moteur.</p>
+      </div>
+    </article>
+
+    <article class="chapter reveal">
+      <div class="chapter-media"><img src="assets/photos/10-finitions__20_naia-dort-couchette.jpg" alt="Naia dormant dans le lit fait" loading="lazy"></div>
+      <div class="chapter-body">
+        <span class="chapter-num">11</span>
+        <h3>Les finitions — rideaux, moustiquaires, Naia</h3>
+        <p>Rideaux de séparation, moustiquaires aimantées, glacière habillée de bois. Et une passagère à quatre pattes qui a validé chaque étape. Le Caméléon est terminé quand elle dort dedans.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══════════════ AMÉNAGEMENT ══════════════ -->
+<section id="amenagement" class="features">
+  <div class="container">
+    <h2 class="section-title reveal">L'aménagement</h2>
+    <p class="section-sub reveal">Chaque solution a été choisie pour un seul critère : tenir la route, et la nuit aussi.</p>
+    <div class="feature-grid">
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🛏️</div>
+        <h3>Couchette coulissante</h3>
+        <p>Vrai lit 140 × 180 sur rails. Étiré pour dormir, replié pour le salon. Coffres de rangement dessous.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🍳</div>
+        <h3>Cuisine pliante</h3>
+        <p>Réchaud gaz 2 200 W (à l'extérieur ou porte ouverte), plan de travail rabattable, rangements tiroirs full-extension.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">❄️</div>
+        <h3>Froid vraie glace</h3>
+        <p>Glacière compressée Style'N'Cool : de −20 °C à +20 °C, 12 V ou 220 V. Pas une glu, un vrai congélateur portable.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🔋</div>
+        <h3>2 kWh de bord</h3>
+        <p>Station Bluetti AC200MAX (2 048 Wh, onduleur 2 200 W) + solaire 200 W + charge rapide 560 W. Recharge complète en 2 h sur secteur.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🔥</div>
+        <h3>Chauffage inertie</h3>
+        <p>Radiateur sèche-stéatite 450 W connecté, thermostaté à 17 °C la nuit. Restitution de chaleur 2 à 4 h après extinction.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🌬️</div>
+        <h3>Aération sans pluie</h3>
+        <p>Déflecteurs Friendli-Fenster sur les vitres : ça aère la nuit sans descendre la vitre, pluie comprise.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🚲</div>
+        <h3>Deux VAE à bord</h3>
+        <p>Support vélo sur rail arrière, sangles认证. La couchette passe au-dessus, l'espace salon revient.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">🚻</div>
+        <h3>Toilettes sèches</h3>
+        <p>Pas de cassette, pas d'eau, pas de vidange, pas de gel. Copeaux de bois, sac fermé, c'est tout.</p>
+      </div>
+      <div class="feature-card tilt reveal">
+        <div class="feature-ico">💺</div>
+        <h3>Sièges pivotants</h3>
+        <p>Plaque pivotante acier 5 mm sous les sièges d'origine : face au salon en deux gestes, verrouillage automatique en route.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FICHE TECHNIQUE ══════════════ -->
+<section id="fiche" class="sheet">
+  <div class="container narrow">
+    <h2 class="section-title reveal">Fiche technique</h2>
+    <p class="section-sub reveal">Le véhicule et tout ce qui borde.</p>
+    <figure class="reveal" style="margin:0 0 3rem">
+      <img src="assets/photos/ford-2024-off.jpg" alt="Ford Transit Custom 2024 gris, version sport" loading="lazy" style="width:100%;border-radius:18px;display:block">
+      <figcaption style="font-size:.8rem;opacity:.55;margin-top:.6rem;text-align:center">Le Transit Custom 2024 — même gris sport que le Caméléon (photo : Ford / CarExpert)</figcaption>
+    </figure>
+    <div class="sheet-table reveal">
+      <div class="sheet-row"><span>Véhicule</span><strong>Ford Transit Custom Fg 320 L1H1 2.0 EcoBlue 170 ch SPORT BVA</strong></div>
+      <div class="sheet-row"><span>Motorisation</span><strong>2.0 EcoBlue diesel · 170 ch · boîte automatique</strong></div>
+      <div class="sheet-row"><span>Format</span><strong>L1 (empattement long) · H1 (toit bas) · 9 CV fiscaux</strong></div>
+      <div class="sheet-row"><span>Mise en circulation</span><strong>29 mars 2024 · gris · intérieur gris</strong></div>
+      <div class="sheet-row"><span>Isolation</span><strong>Armaflex 19 + 10 mm sur tôle · Armacomfort 2 mm (phonique)</strong></div>
+      <div class="sheet-row"><span>Plancher</span><strong>Liteaux + Armaflex · contreplaqué · sol vinyle</strong></div>
+      <div class="sheet-row"><span>Électricité</span><strong>Bluetti AC200MAX 2 048 Wh · solaire 200 W · chargeur 560 W · tableau protégé P17</strong></div>
+      <div class="sheet-row"><span>Chauffage</span><strong>Radiateur inertie sèche Haverland 450 W, connecté, thermostaté</strong></div>
+      <div class="sheet-row"><span>Cuisine</span><strong>Réchaud Campingaz 3 (2 200 W) · glacière compression −20/+20 °C</strong></div>
+      <div class="sheet-row"><span>Eau</span><strong>Bidon 10 L avec robinet · pas de plomberie fixe (zéro gel)</strong></div>
+      <div class="sheet-row"><span>Sanitaires</span><strong>Toilettes sèches à copeaux</strong></div>
+      <div class="sheet-row"><span> couchette</span><strong>140 × 180 · système coulissant sur rails</strong></div>
+      <div class="sheet-row"><span>Transport</span><strong>2 VAE sur rail · sièges avant pivotants</strong></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ VIE À BORD ══════════════ -->
+<section id="vie" class="life">
+  <div class="container">
+    <h2 class="section-title reveal">La vie à bord</h2>
+    <p class="section-sub reveal">Autonome par conception : eau, électricité, chaleur, air. Accepté partout, homologué ou non.</p>
+    <div class="life-grid">
+      <figure class="life-card reveal"><img src="assets/photos/11-vie-a-bord-camping__02_camping-fourgon-table.jpg" alt="Repas dehors, table dressée près du fourgon" loading="lazy"><figcaption>Portes ouvertes, table dehors.</figcaption></figure>
+      <figure class="life-card reveal"><img src="assets/photos/11-vie-a-bord-camping__07_camping-porte-arriere.jpg" alt="Vue depuis l'arrière ouverte" loading="lazy"><figcaption>Le salon s'étale dehors.</figcaption></figure>
+      <figure class="life-card reveal"><img src="assets/photos/10-finitions__16_glaciere-habillage-bois-fini.jpg" alt="Glacière habillée de bois" loading="lazy"><figcaption>Même la glacière a son habillage.</figcaption></figure>
+      <figure class="life-card reveal"><img src="assets/photos/04-plancher__14_naia-chien.jpg" alt="Naia sur le chantier du plancher" loading="lazy"><figcaption>Naia a suivi toutes les étapes.</figcaption></figure>
+    </div>
+    <div class="night-block reveal">
+      <h3>La stratégie nuit</h3>
+      <ol>
+        <li>Arrivée sur aire → la Bluetti charge (2 h sur prise, ou solaire en journée)</li>
+        <li>Radiateur thermostaté à 17 °C, déflecteurs d'aération en place</li>
+        <li>Coucher → la stéatite restitue la chaleur 2 à 4 h pendant la nuit</li>
+        <li>Matin : 2 minutes d'aération, gratte-vitre, pas de vidange — et on repart</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer-logo">🦎 Caméléon</p>
+    <p>Ford Transit Custom L1H1 · aménagé à la main en 2024</p>
+    <p class="footer-dim">Site vitrine — photos et chantier : JC &amp; Jean</p>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
