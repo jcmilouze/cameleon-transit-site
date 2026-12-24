@@ -98,58 +98,34 @@ const rafScroll = () => { if (!hidden()) { requestAnimationFrame(rafScroll); } }
   }
 }
 
-/* ─────────── PLAN À L'ÉCHELLE : bascule jour/nuit ─────────── */
+/* ─────────── PLAN À L'ÉCHELLE : bascule jour / nuit / vélos ─────────── */
 (() => {
   const g = id => document.getElementById(id);
-  const elDay = g('tab-jour'), elNight = g('tab-nuit');
-  if (!elDay || !elNight) return;
-  let isNight = false;
-  const set = night => {
-    isNight = night;
-    // couchette : jour = rangée sous la banquette (côté gauche, 190×90) ;
-    // nuit = déployée sur rails au-dessus des vélos (190×240)
-    const r = g('lit-rect');
-    if (r) {
-      r.setAttribute('x', night ? 250 : 252);
-      r.setAttribute('y', night ? 162 : 156);
-      r.setAttribute('width', night ? 260 : 76);
-      r.setAttribute('height', night ? 258 : 104);
-      r.setAttribute('fill-opacity', night ? '.92' : '.75');
+  const views = { jour: g('g-jour'), nuit: g('g-nuit'), velos: g('g-velos') };
+  const underBed = [g('g-caissons')];
+  const tabs  = { jour: g('tab-jour'), nuit: g('tab-nuit'), velos: g('tab-velos') };
+  if (!tabs.jour || !tabs.nuit || !tabs.velos) return;
+  const set = (view) => {
+    for (const key of Object.keys(views)) {
+      if (views[key]) views[key].style.display = key === view ? '' : 'none';
     }
-    // la nuit, le mobilier passe sous la couchette : on l'efface
-    ['g-banquette', 'g-cuisine', 'g-table-deploye', 'g-table-plie'].forEach(id => {
-      const el = g(id);
-      if (el) el.style.display = night ? 'none' : '';
-    });
-    g('lit-l1').textContent = night ? 'Couchette 140 × 180' : 'Couchette rangée';
-    g('lit-l2').textContent = night ? 'sur rails · au-dessus des vélos' : 'sous la banquette';
-    g('lit-l1').setAttribute('x', night ? 380 : 380);
-    g('lit-l2').setAttribute('x', night ? 380 : 380);
-    g('lit-l1').setAttribute('y', night ? 284 : 330);
-    g('lit-l2').setAttribute('y', night ? 300 : 345);
-    g('lit-fleche').style.display = night ? '' : 'none';
-    // table : déployée (nuit) ou rabattue contre la cuisine (jour)
-    g('g-table-plie').style.display = night ? '' : 'none';
-    g('g-table-deploye').style.display = night ? 'none' : '';
-    // onglets (rect + état aria)
-    const rDay = elDay.querySelector('rect'), rNight = elNight.querySelector('rect');
-    if (rDay)   { rDay.setAttribute('fill', night ? 'none' : '#7fb069');
-                   rDay.setAttribute('stroke', night ? '#7fb069' : 'none');
-                   rDay.setAttribute('stroke-opacity', night ? '.6' : '0'); }
-    if (rNight) { rNight.setAttribute('fill', night ? '#7fb069' : 'none');
-                  rNight.setAttribute('stroke', night ? 'none' : '#7fb069');
-                  rNight.setAttribute('stroke-opacity', night ? '0' : '.6'); }
-    elDay.setAttribute('aria-selected', String(!night));
-    elNight.setAttribute('aria-selected', String(night));
-    g('tab-jour-t').setAttribute('fill', night ? '#ece9e2' : '#0d0f0e');
-    g('tab-jour-t').setAttribute('font-weight', night ? '400' : '600');
-    g('tab-nuit-t').setAttribute('fill', night ? '#0d0f0e' : '#ece9e2');
-    g('tab-nuit-t').setAttribute('font-weight', night ? '600' : '400');
+    // de nuit, les caissons passent sous la couchette : masqués (meuble arrière conservé sous la couchette)
+    underBed.forEach(el => { if (el) el.style.display = view === 'nuit' ? 'none' : ''; });
+    for (const key of Object.keys(tabs)) {
+      const active = key === view, rect = tabs[key] && tabs[key].querySelector('rect'), txt = g('tab-' + key + '-t');
+      if (rect) {
+        rect.setAttribute('fill', active ? '#7fb069' : 'none');
+        rect.setAttribute('stroke', active ? 'none' : '#7fb069');
+        rect.setAttribute('stroke-opacity', active ? '0' : '.6');
+      }
+      if (txt) { txt.setAttribute('fill', active ? '#0d0f0e' : '#ece9e2'); txt.setAttribute('font-weight', active ? '600' : '400'); }
+      if (tabs[key]) tabs[key].setAttribute('aria-selected', String(active));
+    }
   };
-  const press = (key, fn) => (e) => { if (['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key)) { e.preventDefault(); fn(); } };
-  elDay.addEventListener('click', () => set(false));
-  elNight.addEventListener('click', () => set(true));
-  elDay.addEventListener('keydown', press('key', () => set(false)));
-  elNight.addEventListener('keydown', press('key', () => set(true)));
-  set(false);
+  const press = (fn) => (e) => { if (['Enter', ' ', 'ArrowLeft', 'ArrowRight'].includes(e.key)) { e.preventDefault(); fn(); } };
+  for (const key of Object.keys(tabs)) {
+    tabs[key].addEventListener('click', () => set(key));
+    tabs[key].addEventListener('keydown', press(() => set(key)));
+  }
+  set('jour');
 })();
